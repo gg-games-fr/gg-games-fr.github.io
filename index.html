@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Knightmare – Apprends les ouvertures d'échecs | GG Games</title>
+<meta name="description" content="Knightmare : apprends les ouvertures d'échecs coup par coup, entraîne-toi et joue contre un adversaire de 400 à 2000 Elo. Installe-le sur ton téléphone en 3 clics !">
+<meta name="theme-color" content="#0d0720">
+<meta property="og:title" content="Knightmare – Arrête de perdre dans l'ouverture">
+<meta property="og:description" content="13 ouvertures expliquées, entraînement, parties de 400 à 2000 Elo. Installe Knightmare en 3 clics.">
+<meta property="og:image" content="fond.webp">
+<style>
+:root{--gold:#EBCB84;--ink:#F6F0FF;--mute:#BDB0DC;--p1:#1a0b3a;--p2:#2d1670}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:Georgia,"Times New Roman",serif;color:var(--ink);background:#0d0720 url(fond.webp) center/cover fixed no-repeat;min-height:100vh;line-height:1.55;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;background:linear-gradient(180deg,rgba(13,7,32,.55) 0%,rgba(13,7,32,.72) 45%,rgba(13,7,32,.92) 100%);z-index:-1}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+nav{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
+nav .b{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.04em;color:var(--gold);text-decoration:none}
+nav .b img{width:38px;height:38px}
+nav a.t{color:var(--ink);text-decoration:none;font-size:15px;opacity:.85;margin-left:20px;font-family:system-ui,sans-serif}
+nav a.t:hover{opacity:1;color:var(--gold)}
+@media(max-width:560px){nav a.t{display:none}}
+
+/* ===== HÉROS ===== */
+.hero{text-align:center;padding:26px 0 54px}
+.scene{perspective:900px;width:clamp(170px,34vw,250px);margin:0 auto 14px;position:relative}
+.scene::before{content:"";position:absolute;inset:-26%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,205,110,.55),rgba(170,90,255,.28) 58%,transparent 75%);animation:halo 3.6s ease-in-out infinite}
+.scene::after{content:"";position:absolute;left:12%;right:12%;bottom:-20px;height:20px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent);animation:shad 5.6s ease-in-out infinite}
+.float{animation:float 5.6s ease-in-out infinite;position:relative}
+.coin{display:block;width:100%;aspect-ratio:1;transform-style:preserve-3d;animation:spin 9s cubic-bezier(.5,0,.25,1) infinite;filter:drop-shadow(0 12px 22px rgba(0,0,0,.55))}
+.coin img{width:100%;height:100%;display:block}
+.glint{position:absolute;inset:0;border-radius:50%;overflow:hidden;pointer-events:none}
+.glint::after{content:"";position:absolute;top:-20%;bottom:-20%;width:26%;left:-40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:glint 9s ease-in-out infinite}
+@keyframes spin{0%{transform:rotateY(0)}34%{transform:rotateY(720deg)}100%{transform:rotateY(720deg)}}
+@keyframes float{50%{transform:translateY(-12px)}}
+@keyframes shad{50%{transform:scale(.82);opacity:.7}}
+@keyframes halo{50%{transform:scale(1.1);opacity:.8}}
+@keyframes glint{0%,36%{left:-40%}52%,100%{left:130%}}
+
+h1{font-size:clamp(30px,8.5vw,84px);line-height:1.1;letter-spacing:.05em;font-weight:900;white-space:nowrap;display:inline-block;max-width:100%;padding:0 .08em .06em 0;margin:22px 0 10px;background:linear-gradient(180deg,#FFF3C9 0%,#EBCB84 48%,#B98A3C 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 rgba(40,10,80,.8)) drop-shadow(0 0 24px rgba(180,110,255,.55))}
+.tag{font-size:clamp(18px,3.2vw,26px);font-style:italic;color:#fff;margin:0 auto 10px;max-width:700px;text-shadow:0 2px 12px rgba(0,0,0,.7)}
+.sub{font-family:system-ui,sans-serif;color:var(--mute);max-width:620px;margin:0 auto 28px;font-size:16.5px}
+.cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn{font-family:system-ui,sans-serif;font-weight:700;font-size:17px;text-decoration:none;padding:15px 28px;border-radius:999px;display:inline-flex;align-items:center;gap:10px;transition:transform .15s,box-shadow .15s}
+.btn svg{width:22px;height:22px;fill:currentColor}
+.btn.main{color:#2a1a05;background:linear-gradient(180deg,#FFF1C2,#EBCB84 50%,#C49A4A);box-shadow:0 8px 26px rgba(235,203,132,.35),inset 0 1px 0 rgba(255,255,255,.8)}
+.btn.sec{color:var(--ink);background:rgba(45,22,112,.65);border:2px solid rgba(190,140,255,.65);backdrop-filter:blur(4px)}
+.btn:hover{transform:translateY(-3px)}
+.btn.main:hover{box-shadow:0 12px 32px rgba(235,203,132,.55)}
+.note{font-family:system-ui,sans-serif;font-size:13px;color:var(--mute);margin-top:14px}
+
+/* ===== SECTIONS ===== */
+section{padding:46px 0}
+h2{text-align:center;font-size:clamp(26px,5vw,38px);color:var(--gold);margin-bottom:8px}
+.lead{text-align:center;font-family:system-ui,sans-serif;color:var(--mute);max-width:600px;margin:0 auto 30px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.card{background:linear-gradient(180deg,rgba(45,22,112,.72),rgba(26,11,58,.82));border:1px solid rgba(190,140,255,.4);border-radius:24px;padding:26px 22px;backdrop-filter:blur(5px);box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-6px);border-color:var(--gold)}
+.card i{font-style:normal;font-size:42px;display:block;margin-bottom:8px;color:var(--gold);text-shadow:0 0 18px rgba(235,203,132,.5)}
+.card h3{font-size:22px;margin-bottom:6px;color:#fff}
+.card p{font-family:system-ui,sans-serif;font-size:15.5px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:6px}
+.chips span{font-family:system-ui,sans-serif;font-weight:600;font-size:14.5px;padding:9px 16px;border-radius:999px;border:1.5px solid rgba(235,203,132,.55);background:rgba(13,7,32,.55)}
+.chips .w{background:linear-gradient(180deg,#fff3cf,#e6c985);color:#2a1a05;border-color:#fff3cf}
+.cl{display:flex;justify-content:center;gap:22px;margin:0 0 12px;font-family:system-ui,sans-serif;font-size:13px;color:var(--mute)}
+.cl b{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px;border:1.5px solid var(--gold)}
+.cl .a b{background:#fff3cf}
+
+.feat{display:grid;grid-template-columns:repeat(2,1fr);gap:12px 28px;max-width:820px;margin:0 auto;font-family:system-ui,sans-serif;font-size:16px;list-style:none;padding:0}
+@media(max-width:700px){.feat{grid-template-columns:1fr}}
+.feat li{padding-left:30px;position:relative}
+.feat li::before{content:"♞";position:absolute;left:0;top:-3px;color:var(--gold);font-size:21px}
+.feat b{color:#fff}
+
+.final{text-align:center;padding:50px 22px;border-radius:30px;background:linear-gradient(135deg,rgba(45,22,112,.8),rgba(26,11,58,.85));border:1px solid rgba(235,203,132,.5);box-shadow:0 0 50px rgba(150,80,255,.3)}
+.final h2{margin-bottom:12px}
+.final p{font-family:system-ui,sans-serif;color:var(--mute);margin-bottom:24px}
+.demo{display:grid;grid-template-columns:250px 1fr;gap:40px;align-items:center;max-width:760px;margin:10px auto 30px;text-align:left}
+@media(max-width:700px){.demo{grid-template-columns:1fr;gap:26px;justify-items:center}}
+.steps{list-style:none;padding:0;display:grid;gap:14px;width:100%}
+.steps li{position:relative;padding:16px 16px 16px 62px;border-radius:18px;background:rgba(13,7,32,.55);border:1.5px solid rgba(235,203,132,.25);font-family:system-ui,sans-serif;font-size:15px;color:var(--mute);opacity:.55;transition:opacity .4s,border-color .4s,background .4s,box-shadow .4s}
+.steps li.on{opacity:1;border-color:var(--gold);background:rgba(235,203,132,.1);box-shadow:0 0 26px rgba(235,203,132,.22)}
+.steps .n{position:absolute;left:16px;top:16px;width:34px;height:34px;border-radius:50%;background:linear-gradient(180deg,#FFF1C2,#C49A4A);color:#2a1a05;font-weight:800;display:grid;place-items:center}
+.steps h3{font-family:Georgia,"Times New Roman",serif;font-size:19px;color:#fff;margin:0 0 4px}
+.steps b{color:var(--gold)}
+.steps .dots{display:inline-block;vertical-align:-4px;width:18px;height:18px;fill:var(--gold)}
+
+/* ===== TÉLÉPHONE ANIMÉ ===== */
+.phone{width:250px;height:508px;border-radius:40px;background:#07040f;border:2px solid #4a3a7a;padding:10px;position:relative;box-shadow:0 20px 50px rgba(0,0,0,.6),0 0 44px rgba(150,80,255,.4)}
+.phone::before{content:"";position:absolute;top:17px;left:50%;width:58px;height:14px;margin-left:-29px;border-radius:10px;background:#000;z-index:9}
+.screen{position:relative;width:100%;height:100%;border-radius:30px;overflow:hidden;background:#12082b;font-family:system-ui,sans-serif;color:#fff;text-align:left}
+.sb{position:absolute;top:0;left:0;right:0;height:28px;padding:9px 20px 0;display:flex;justify-content:space-between;font-size:11px;font-weight:600;z-index:8}
+.chrome{position:absolute;top:28px;left:0;right:0;height:46px;background:#1d1830;display:flex;align-items:center;gap:6px;padding:0 6px 0 10px;z-index:2}
+.url{flex:1;height:30px;border-radius:15px;background:#2c2644;font-size:10.5px;display:flex;align-items:center;padding:0 12px;color:#d7ceef;white-space:nowrap;overflow:hidden}
+.kebab{width:30px;height:30px;border-radius:50%;display:grid;place-items:center}
+.kebab svg{width:18px;height:18px;fill:#fff}
+.page{position:absolute;top:74px;bottom:0;left:0;right:0;background:radial-gradient(circle at 50% 30%,#3a1d86,#12082b 70%);padding:12px 0;text-align:center;z-index:1}
+.pt{font-family:Georgia,serif;font-weight:900;font-size:19px;letter-spacing:.08em;background:linear-gradient(180deg,#FFF3C9,#EBCB84 55%,#B98A3C);-webkit-background-clip:text;background-clip:text;color:transparent}
+.board{position:relative;width:188px;height:188px;margin:10px auto 12px;border-radius:6px;overflow:hidden;background:repeating-conic-gradient(#7a49e0 0 25%,#2d1670 0 50%) 0 0/25% 25%;box-shadow:0 6px 18px rgba(0,0,0,.5)}
+.board i{position:absolute;width:12.5%;height:12.5%;display:grid;place-items:center;font-style:normal;font-size:17px;color:#fff3cf;text-shadow:0 1px 2px rgba(0,0,0,.7)}
+.board i.k{font-size:23px;color:#EBCB84}
+.pb{display:inline-block;padding:7px 22px;border-radius:999px;background:linear-gradient(180deg,#FFF1C2,#C49A4A);color:#2a1a05;font-weight:700;font-size:12px}
+.pq{font-family:Georgia,serif;font-style:italic;font-size:11px;color:#d7ceef;margin-top:10px}
+.menu{position:absolute;top:78px;right:8px;width:172px;padding:6px 0;border-radius:12px;background:#2a2540;box-shadow:0 8px 24px rgba(0,0,0,.6);z-index:4;opacity:0;transform:scale(.88) translateY(-8px);transform-origin:top right;transition:opacity .2s,transform .2s;pointer-events:none}
+.phone[data-s="1"] .menu{opacity:1;transform:none}
+.mi{height:32px;display:flex;align-items:center;gap:10px;padding:0 14px;font-size:12px;color:#eae5fb;transition:background .15s}
+.mi i{font-style:normal;width:14px;text-align:center;color:var(--gold)}
+.mi.hot{background:rgba(235,203,132,.3)}
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.55);opacity:0;transition:opacity .25s;z-index:3;pointer-events:none}
+.phone[data-s="2"] .scrim{opacity:1}
+.dlg{position:absolute;left:16px;right:16px;top:150px;padding:16px 16px 14px;border-radius:22px;background:#2a2540;box-shadow:0 12px 30px rgba(0,0,0,.6);z-index:5;opacity:0;transform:scale(.9);transition:opacity .25s,transform .25s;pointer-events:none}
+.phone[data-s="2"] .dlg{opacity:1;transform:none}
+.dlg h4{font-size:13.5px;margin:0 0 12px;font-weight:600}
+.app{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.app img{width:38px;height:38px;border-radius:10px}
+.app b{display:block;font-size:13px}.app small{font-size:10px;color:#b7acd6}
+.acts{display:flex;justify-content:flex-end;align-items:center;gap:16px;font-size:12.5px}
+.acts span{color:#b7acd6}
+.acts .go{padding:8px 18px;border-radius:999px;background:var(--gold);color:#2a1a05;font-weight:700;transition:transform .15s,filter .15s}
+.acts .go.hot{transform:scale(.93);filter:brightness(1.15)}
+.home{position:absolute;inset:0;z-index:6;background:linear-gradient(160deg,#4a2aa6,#1a0b3a 70%);opacity:0;transition:opacity .5s;pointer-events:none}
+.phone[data-s="3"] .home{opacity:1}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 4px;padding:50px 10px 0;justify-items:center}
+.ic{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:9px;color:#eae5fb}
+.ic u{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;text-decoration:none;font-size:18px;color:rgba(255,255,255,.85)}
+.ic img{width:42px;height:42px;border-radius:12px;display:block}
+.ic.kn{opacity:0;transform:scale(.2)}
+.phone.done .ic.kn{animation:pop .7s cubic-bezier(.3,1.6,.5,1) forwards}
+.phone.done .ic.kn img{box-shadow:0 0 0 3px rgba(235,203,132,.9),0 0 22px rgba(235,203,132,.8)}
+@keyframes pop{0%{opacity:0;transform:scale(.2) rotate(-12deg)}100%{opacity:1;transform:none}}
+.dock{position:absolute;left:12px;right:12px;bottom:12px;height:58px;border-radius:20px;background:rgba(255,255,255,.14);display:flex;justify-content:space-around;align-items:center}
+.dock u{width:38px;height:38px;border-radius:11px;display:block}
+.toast{position:absolute;left:18px;right:18px;bottom:84px;padding:10px 12px;border-radius:14px;background:#2a2540;font-size:12px;text-align:center;z-index:9;opacity:0;transform:translateY(10px);transition:opacity .4s .6s,transform .4s .6s}
+.phone.done .toast{opacity:1;transform:none}
+.finger{position:absolute;left:50%;top:430px;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:rgba(255,255,255,.5);border:2px solid rgba(255,255,255,.95);opacity:0;z-index:20;pointer-events:none;transition:left .8s ease,top .8s ease,opacity .3s}
+.finger.tap{animation:tap .5s}
+@keyframes tap{0%{transform:scale(1);box-shadow:0 0 0 0 rgba(255,255,255,.6)}40%{transform:scale(.72)}100%{transform:scale(1);box-shadow:0 0 0 22px rgba(255,255,255,0)}}
+.final .cta{justify-content:center!important}
+.final .alt{font-family:system-ui,sans-serif;font-size:14px;margin:20px 0 0}
+.final .alt a{color:var(--gold)}
+
+footer{text-align:center;padding:36px 0 44px;font-family:system-ui,sans-serif;font-size:14px;color:var(--mute)}
+footer img{width:64px;height:64px;display:block;margin:0 auto 8px;animation:float 5.6s ease-in-out infinite}
+footer a{color:var(--gold);text-decoration:none}
+footer .heart{display:inline-block;margin-top:12px}
+
+
+@media(min-width:900px){
+body{background:linear-gradient(90deg,#0d0720 calc(100% - 100vh),rgba(13,7,32,0) calc(100% - 100vh + 220px)) fixed no-repeat,#0d0720 url(fond.webp) right center/auto 100vh fixed no-repeat;background-size:100% 100%,auto 100vh}
+body::before{background:linear-gradient(180deg,rgba(13,7,32,.15),rgba(13,7,32,.25) 60%,rgba(13,7,32,.75) 100%)}
+.hero{text-align:left;padding:30px 0 80px;max-width:600px}
+.scene{margin-left:0;width:190px}
+.sub{margin-left:0;max-width:540px}.cta{justify-content:flex-start}
+h1{font-size:60px}
+.tag{margin-left:0}
+}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.rv.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+ <a class="b" href="#"><img src="logo.png" alt="">GG GAMES</a>
+ <div><a class="t" href="#modes">Le jeu</a><a class="t" href="#ouvertures">Ouvertures</a><a class="t" href="#telecharger">Installer</a></div>
+</nav>
+
+<header class="hero">
+ <div class="scene"><div class="float"><div class="coin"><img src="logo.png" alt="Logo GG Games"></div><div class="glint"></div></div></div>
+ <h1>KNIGHTMARE</h1>
+ <p class="tag">Arrête de perdre dans l'ouverture.</p>
+ <p class="sub">Apprends les ouvertures des grands joueurs avec le cavalier le plus déjanté de l'échiquier. Coup par coup, en t'amusant, puis mets-les en pratique contre un adversaire à ta mesure.</p>
+ <div class="cta">
+    <a class="btn main" href="#telecharger"><svg viewBox="0 0 24 24"><path d="M12 3v11.2l4.1-4.1 1.4 1.4L12 17l-5.5-5.5 1.4-1.4 4.1 4.1V3zM5 19h14v2H5z"/></svg>Installer sur mon téléphone</a>
+  <a class="btn sec" href="https://gg-games-fr.github.io/Knightmare/"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Jouer maintenant</a>
+ </div>
+ <p class="note">Sans compte · Fonctionne même hors connexion</p>
+</header>
+
+<section id="modes">
+ <h2>Trois façons de progresser</h2>
+ <p class="lead">Du premier coup appris à la partie complète, tout est pensé pour que tu retiennes vraiment.</p>
+ <div class="grid">
+  <div class="card rv"><i>♟</i><h3>Apprendre</h3><p>Chaque coup est expliqué en une phrase : pourquoi cette case, quelle menace, quel plan. Avance pas à pas, ou lance le mode <b>Auto</b> et regarde l'ouverture se jouer comme un film.</p></div>
+  <div class="card rv"><i>♞</i><h3>S'entraîner</h3><p>À toi de jouer ! Retrouve les coups de mémoire, avec des indices si tu bloques. Ta maîtrise de chaque ouverture se calcule en pourcentage.</p></div>
+  <div class="card rv"><i>♛</i><h3>Jouer</h3><p>Une vraie partie contre un adversaire de <b>400 à 2000 Elo</b>. Tu sais à la fin si tu as respecté ton ouverture. Ta partie se sauvegarde toute seule.</p></div>
+ </div>
+</section>
+
+<section id="ouvertures">
+ <h2>13 ouvertures à maîtriser</h2>
+ <p class="lead">Des classiques solides aux gambits qui font peur, avec les Blancs comme avec les Noirs.</p>
+ <div class="cl"><span class="a"><b></b>Avec les Blancs</span><span><b></b>Avec les Noirs</span></div>
+ <div class="chips">
+  <span class="w">Italienne</span><span class="w">Ruy Lopez</span><span class="w">Londres</span><span class="w">Gambit dame</span><span class="w">Gambit du roi</span><span class="w">Gambit Évans</span><span class="w">Sicilienne ouverte</span>
+  <span>Caro-Kann</span><span>Française</span><span>Sicilienne</span><span>Slave</span><span>Indienne du roi</span><span>Gambit Budapest</span>
+ </div>
+</section>
+
+<section>
+ <h2>Ce qui donne envie d'y revenir</h2>
+ <p class="lead">&nbsp;</p>
+ <ul class="feat">
+  <li><b>Un tableau de maîtrise</b> : vois ce qui est acquis et ce qui reste à travailler.</li>
+  <li><b>Ton Elo de victoire</b> : le plus haut niveau battu avec chaque ouverture.</li>
+  <li><b>Ton bilan</b> : victoires, nulles et défaites.</li>
+  <li><b>Deux thèmes</b> : Standard et Nightmare, aux pièces toujours bien lisibles.</li>
+  <li><b>Un coach qui fait rire</b> : Knightmare te guide dans un tutoriel animé.</li>
+  <li><b>Une ambiance soignée</b> : musique douce et sons des pièces, réglables.</li>
+ </ul>
+</section>
+
+<section>
+ <div class="final" id="telecharger">
+  <h2>Installe Knightmare en 3 coups</h2>
+  <p>Pas de fichier à télécharger, pas d'alerte de sécurité : tu ajoutes le jeu à ton téléphone directement depuis le navigateur.</p>
+  <div class="demo">
+   <div class="phone" id="phone" data-s="0" aria-label="Animation : installer Knightmare depuis Chrome en 3 étapes" role="img">
+    <div class="screen">
+     <div class="sb"><span>9:41</span><span>5G ▮▮▮</span></div>
+     <div class="chrome"><div class="url">🔒 gg-games-fr.github.io</div><div class="kebab" id="kebab"><svg viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="2.3"/><circle cx="12" cy="12" r="2.3"/><circle cx="12" cy="19.5" r="2.3"/></svg></div></div>
+     <div class="page">
+      <div class="pt">KNIGHTMARE</div>
+      <div class="board">
+       <i style="left:0;top:0">♜</i><i style="left:62.5%;top:12.5%">♛</i><i class="k" style="left:37.5%;top:37.5%">♞</i><i style="left:75%;top:62.5%">♝</i><i style="left:25%;top:75%">♟</i><i style="left:50%;top:87.5%">♚</i>
+      </div>
+      <span class="pb">Jouer</span>
+      <div class="pq">Arrête de perdre dans l'ouverture.</div>
+     </div>
+     <div class="menu">
+      <div class="mi"><i>＋</i>Nouvel onglet</div>
+      <div class="mi"><i>◐</i>Onglet privé</div>
+      <div class="mi" id="mi-install"><i>⬇</i>Installer l'application</div>
+      <div class="mi"><i>↻</i>Historique</div>
+      <div class="mi"><i>⚙</i>Paramètres</div>
+     </div>
+     <div class="scrim"></div>
+     <div class="dlg">
+      <h4>Installer l'application ?</h4>
+      <div class="app"><img src="logo.png" alt=""><div><b>Knightmare</b><small>gg-games-fr.github.io</small></div></div>
+      <div class="acts"><span>Annuler</span><div class="go" id="go-install">Installer</div></div>
+     </div>
+     <div class="home">
+      <div class="grid4">
+       <div class="ic"><u style="background:linear-gradient(135deg,#ff8a5c,#e0457b)">✿</u>Photos</div>
+       <div class="ic"><u style="background:linear-gradient(135deg,#ffd45c,#f0a020)">✎</u>Notes</div>
+       <div class="ic"><u style="background:linear-gradient(135deg,#5cc8ff,#2f6fe0)">♪</u>Musique</div>
+       <div class="ic"><u style="background:linear-gradient(135deg,#6fe0a0,#1f9a60)">⌖</u>Cartes</div>
+       <div class="ic"><u style="background:linear-gradient(135deg,#b08cff,#6a3fd8)">◷</u>Horloge</div>
+       <div class="ic kn"><img src="logo.png" alt="">Knightmare</div>
+       <div class="ic"><u style="background:linear-gradient(135deg,#ff6f91,#c0357a)">☀</u>Météo</div>
+       <div class="ic"><u style="background:linear-gradient(135deg,#8fa3b8,#4c5d73)">✉</u>Messages</div>
+      </div>
+      <div class="toast">✓ Knightmare est installé</div>
+      <div class="dock"><u style="background:linear-gradient(135deg,#6fe0a0,#1f9a60)"></u><u style="background:linear-gradient(135deg,#5cc8ff,#2f6fe0)"></u><u style="background:linear-gradient(135deg,#ffd45c,#f0a020)"></u><u style="background:linear-gradient(135deg,#ff8a5c,#e0457b)"></u></div>
+     </div>
+     <div class="finger" id="finger"></div>
+    </div>
+   </div>
+   <ol class="steps">
+    <li class="on"><span class="n">1</span><h3>Ouvre le lien</h3>Appuie sur le bouton ci-dessous, depuis <b>Chrome</b> sur ton téléphone. Le cavalier t'attend déjà sur l'échiquier&nbsp;!</li>
+    <li><span class="n">2</span><h3>Touche les 3 points</h3>En haut à droite, appuie sur les <b>3 petits points</b> <svg class="dots" viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="2.4"/><circle cx="12" cy="12" r="2.4"/><circle cx="12" cy="19.5" r="2.4"/></svg> du menu. Pas ceux d'un pion qui hésite&nbsp;!</li>
+    <li><span class="n">3</span><h3>Appuie sur Installer</h3>Choisis <b>«&nbsp;Installer&nbsp;l'application&nbsp;»</b>. Échec et mat&nbsp;: l'icône atterrit sur ton écran d'accueil.</li>
+   </ol>
+  </div>
+  <div class="cta">
+   <a class="btn main" href="https://gg-games-fr.github.io/Knightmare/">♞ Ouvrir Knightmare</a>
+  </div>
+  <p class="alt">Sans compte · Fonctionne même hors connexion · Aucun fichier APK</p>
+ </div>
+</section>
+
+<footer>
+ <img src="logo.png" alt="GG Games">
+ <div>© GG Games · Knightmare</div>
+ <a class="heart" href="https://paypal.me/Ouverturechess" target="_blank" rel="noopener">♥ Soutenir le jeu avec un don</a>
+</footer>
+</div>
+<script>
+var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target);}});},{threshold:.15});
+document.querySelectorAll('.rv').forEach(function(el,i){el.style.transitionDelay=(i%3)*120+'ms';io.observe(el);});
+
+(function(){
+var ph=document.getElementById('phone');if(!ph)return;
+var sc=ph.querySelector('.screen'),f=document.getElementById('finger'),
+ kebab=document.getElementById('kebab'),item=document.getElementById('mi-install'),go=document.getElementById('go-install'),
+ steps=[].slice.call(document.querySelectorAll('.steps li')),timers=[];
+function at(ms,fn){timers.push(setTimeout(fn,ms));}
+function clear(){timers.forEach(clearTimeout);timers=[];}
+function step(n){steps.forEach(function(li,i){li.classList.toggle('on',i===n-1);});}
+function move(el){var a=sc.getBoundingClientRect(),b=el.getBoundingClientRect();f.style.opacity=1;f.style.left=(b.left-a.left+b.width/2)+'px';f.style.top=(b.top-a.top+b.height/2)+'px';}
+function tap(){f.classList.remove('tap');void f.offsetWidth;f.classList.add('tap');}
+function reset(){ph.dataset.s=0;ph.classList.remove('done');item.classList.remove('hot');go.classList.remove('hot');step(1);
+ f.style.transition='none';f.style.opacity=0;f.style.left='50%';f.style.top='430px';void f.offsetWidth;f.style.transition='';}
+function play(){clear();reset();
+ at(1600,function(){move(kebab);});
+ at(2600,tap);
+ at(2800,function(){ph.dataset.s=1;step(2);});
+ at(4200,function(){move(item);});
+ at(5200,function(){tap();item.classList.add('hot');});
+ at(5500,function(){ph.dataset.s=2;step(3);item.classList.remove('hot');});
+ at(6800,function(){move(go);});
+ at(7800,function(){tap();go.classList.add('hot');});
+ at(8100,function(){ph.dataset.s=3;f.style.opacity=0;});
+ at(8500,function(){ph.classList.add('done');});
+ at(13500,play);
+}
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches){ph.dataset.s=3;ph.classList.add('done');step(3);return;}
+new IntersectionObserver(function(e){if(e[0].isIntersecting){play();}else{clear();reset();}},{threshold:.5}).observe(ph);
+})();
+</script>
+</body>
+</html>
