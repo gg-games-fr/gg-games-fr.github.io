@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Knightmare – Apprends les ouvertures d'échecs | GG Games</title>
-<meta name="description" content="Knightmare : apprends les ouvertures d'échecs coup par coup, entraîne-toi et joue contre un adversaire de 400 à 2000 Elo. Télécharge l'application !">
+<meta name="description" content="Knightmare : apprends les ouvertures d'échecs coup par coup, entraîne-toi et joue contre un adversaire de 400 à 2000 Elo. Installe-le sur ton téléphone en 3 clics !">
 <meta name="theme-color" content="#0d0720">
 <meta property="og:title" content="Knightmare – Arrête de perdre dans l'ouverture">
-<meta property="og:description" content="13 ouvertures expliquées, entraînement, parties de 400 à 2000 Elo. Télécharge Knightmare.">
+<meta property="og:description" content="13 ouvertures expliquées, entraînement, parties de 400 à 2000 Elo. Installe Knightmare en 3 clics.">
 <meta property="og:image" content="fond.webp">
 <style>
 :root{--gold:#EBCB84;--ink:#F6F0FF;--mute:#BDB0DC;--p1:#1a0b3a;--p2:#2d1670}
@@ -39,7 +39,7 @@ nav a.t:hover{opacity:1;color:var(--gold)}
 @keyframes halo{50%{transform:scale(1.1);opacity:.8}}
 @keyframes glint{0%,36%{left:-40%}52%,100%{left:130%}}
 
-h1{font-size:clamp(40px,9vw,84px);line-height:1;letter-spacing:.06em;font-weight:900;margin:22px 0 10px;background:linear-gradient(180deg,#FFF3C9 0%,#EBCB84 48%,#B98A3C 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 rgba(40,10,80,.8)) drop-shadow(0 0 24px rgba(180,110,255,.55))}
+h1{font-size:clamp(30px,8.5vw,84px);line-height:1.1;letter-spacing:.05em;font-weight:900;white-space:nowrap;display:inline-block;max-width:100%;padding:0 .08em .06em 0;margin:22px 0 10px;background:linear-gradient(180deg,#FFF3C9 0%,#EBCB84 48%,#B98A3C 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 rgba(40,10,80,.8)) drop-shadow(0 0 24px rgba(180,110,255,.55))}
 .tag{font-size:clamp(18px,3.2vw,26px);font-style:italic;color:#fff;margin:0 auto 10px;max-width:700px;text-shadow:0 2px 12px rgba(0,0,0,.7)}
 .sub{font-family:system-ui,sans-serif;color:var(--mute);max-width:620px;margin:0 auto 28px;font-size:16.5px}
 .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
@@ -78,6 +78,16 @@ h2{text-align:center;font-size:clamp(26px,5vw,38px);color:var(--gold);margin-bot
 .final{text-align:center;padding:50px 22px;border-radius:30px;background:linear-gradient(135deg,rgba(45,22,112,.8),rgba(26,11,58,.85));border:1px solid rgba(235,203,132,.5);box-shadow:0 0 50px rgba(150,80,255,.3)}
 .final h2{margin-bottom:12px}
 .final p{font-family:system-ui,sans-serif;color:var(--mute);margin-bottom:24px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:26px 16px;max-width:840px;margin:8px auto 28px;text-align:left;list-style:none;padding:0}
+@media(max-width:700px){.steps{grid-template-columns:1fr}}
+.steps li{background:rgba(13,7,32,.6);border:1px solid rgba(235,203,132,.4);border-radius:20px;padding:24px 18px 18px;position:relative;font-family:system-ui,sans-serif;font-size:15px;color:var(--mute)}
+.steps .n{position:absolute;top:-15px;left:16px;width:32px;height:32px;border-radius:50%;background:linear-gradient(180deg,#FFF1C2,#C49A4A);color:#2a1a05;font-weight:800;display:grid;place-items:center}
+.steps h3{font-family:Georgia,"Times New Roman",serif;font-size:19px;color:#fff;margin:0 0 6px}
+.steps b{color:var(--gold)}
+.steps .dots{display:inline-block;vertical-align:-4px;width:18px;height:18px;fill:var(--gold)}
+.final .cta{justify-content:center!important}
+.final .alt{font-family:system-ui,sans-serif;font-size:14px;margin:20px 0 0}
+.final .alt a{color:var(--gold)}
 
 footer{text-align:center;padding:36px 0 44px;font-family:system-ui,sans-serif;font-size:14px;color:var(--mute)}
 footer img{width:64px;height:64px;display:block;margin:0 auto 8px;animation:float 5.6s ease-in-out infinite}
@@ -88,10 +98,10 @@ footer .heart{display:inline-block;margin-top:12px}
 @media(min-width:900px){
 body{background:linear-gradient(90deg,#0d0720 calc(100% - 100vh),rgba(13,7,32,0) calc(100% - 100vh + 220px)) fixed no-repeat,#0d0720 url(fond.webp) right center/auto 100vh fixed no-repeat;background-size:100% 100%,auto 100vh}
 body::before{background:linear-gradient(180deg,rgba(13,7,32,.15),rgba(13,7,32,.25) 60%,rgba(13,7,32,.75) 100%)}
-.hero{text-align:left;padding:30px 0 80px;max-width:540px}
+.hero{text-align:left;padding:30px 0 80px;max-width:600px}
 .scene{margin-left:0;width:190px}
-.sub{margin-left:0}.cta{justify-content:flex-start}
-h1{font-size:68px}
+.sub{margin-left:0;max-width:540px}.cta{justify-content:flex-start}
+h1{font-size:60px}
 .tag{margin-left:0}
 }
 .rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
@@ -103,7 +113,7 @@ h1{font-size:68px}
 <div class="wrap">
 <nav>
  <a class="b" href="#"><img src="logo.png" alt="">GG GAMES</a>
- <div><a class="t" href="#modes">Le jeu</a><a class="t" href="#ouvertures">Ouvertures</a><a class="t" href="#telecharger">Télécharger</a></div>
+ <div><a class="t" href="#modes">Le jeu</a><a class="t" href="#ouvertures">Ouvertures</a><a class="t" href="#telecharger">Installer</a></div>
 </nav>
 
 <header class="hero">
@@ -112,8 +122,7 @@ h1{font-size:68px}
  <p class="tag">Arrête de perdre dans l'ouverture.</p>
  <p class="sub">Apprends les ouvertures des grands joueurs avec le cavalier le plus déjanté de l'échiquier. Coup par coup, en t'amusant, puis mets-les en pratique contre un adversaire à ta mesure.</p>
  <div class="cta">
-  <!-- À REMPLACER : lien de ton fichier APK ou de ta fiche Google Play -->
-  <a class="btn main" id="telecharger" href="knightmare.apk" download><svg viewBox="0 0 24 24"><path d="M12 3v11.2l4.1-4.1 1.4 1.4L12 17l-5.5-5.5 1.4-1.4 4.1 4.1V3zM5 19h14v2H5z"/></svg>Télécharger pour Android</a>
+    <a class="btn main" href="#telecharger"><svg viewBox="0 0 24 24"><path d="M12 3v11.2l4.1-4.1 1.4 1.4L12 17l-5.5-5.5 1.4-1.4 4.1 4.1V3zM5 19h14v2H5z"/></svg>Installer sur mon téléphone</a>
   <a class="btn sec" href="https://gg-games-fr.github.io/Knightmare/"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Jouer maintenant</a>
  </div>
  <p class="note">Sans compte · Fonctionne même hors connexion</p>
@@ -153,13 +162,18 @@ h1{font-size:68px}
 </section>
 
 <section>
- <div class="final">
-  <h2>Prépare ton prochain coup d'avance</h2>
-  <p>Télécharge Knightmare et vois la différence dès ta prochaine partie.</p>
+ <div class="final" id="telecharger">
+  <h2>Installe Knightmare en 3 coups</h2>
+  <p>Pas de fichier à télécharger, pas d'alerte de sécurité : tu ajoutes le jeu à ton téléphone directement depuis le navigateur.</p>
+  <ol class="steps">
+   <li><span class="n">1</span><h3>Ouvre le lien</h3>Appuie sur le bouton ci-dessous, depuis <b>Chrome</b> sur ton téléphone. Le cavalier t'attend déjà sur l'échiquier&nbsp;!</li>
+   <li><span class="n">2</span><h3>Touche les 3 points</h3>En haut à droite, appuie sur les <b>3 petits points</b> <svg class="dots" viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="2.4"/><circle cx="12" cy="12" r="2.4"/><circle cx="12" cy="19.5" r="2.4"/></svg> du menu. Pas ceux d'un pion qui hésite&nbsp;!</li>
+   <li><span class="n">3</span><h3>Appuie sur Installer</h3>Choisis <b>«&nbsp;Installer&nbsp;l'application&nbsp;»</b>. Échec et mat&nbsp;: l'icône atterrit sur ton écran d'accueil.</li>
+  </ol>
   <div class="cta">
-   <a class="btn main" href="knightmare.apk" download><svg viewBox="0 0 24 24"><path d="M12 3v11.2l4.1-4.1 1.4 1.4L12 17l-5.5-5.5 1.4-1.4 4.1 4.1V3zM5 19h14v2H5z"/></svg>Télécharger</a>
-   <a class="btn sec" href="https://gg-games-fr.github.io/Knightmare/">Essayer dans le navigateur</a>
+   <a class="btn main" href="https://gg-games-fr.github.io/Knightmare/">♞ Ouvrir Knightmare</a>
   </div>
+  <p class="alt">Sans compte · Fonctionne même hors connexion · Aucun fichier APK</p>
  </div>
 </section>
 
