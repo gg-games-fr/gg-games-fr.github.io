@@ -3,12 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Knightmare – Apprends les ouvertures d'échecs | GG Games</title>
-<meta name="description" content="Knightmare : apprends les ouvertures d'échecs coup par coup, entraîne-toi et joue contre un adversaire de 400 à 2000 Elo. Installe-le sur ton téléphone en 3 clics !">
+<title>Knightmare – Apprendre les ouvertures d'échecs gratuitement | GG Games</title>
+<meta name="description" content="Knightmare, le jeu gratuit pour apprendre les ouvertures d'échecs coup par coup : 13 ouvertures (Italienne, Ruy Lopez, Sicilienne…), entraînement et parties de 400 à 2000 Elo. Créé par GG Games.">
 <meta name="theme-color" content="#0d0720">
+<meta name="author" content="GG Games">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://gg-games-fr.github.io/">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+<!-- GOOGLE SEARCH CONSOLE : colle ici la balise de validation fournie par Google, par exemple :
+<meta name="google-site-verification" content="XXXXXXXXXXXX"> -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GG Games">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://gg-games-fr.github.io/">
 <meta property="og:title" content="Knightmare – Arrête de perdre dans l'ouverture">
-<meta property="og:description" content="13 ouvertures expliquées, entraînement, parties de 400 à 2000 Elo. Installe Knightmare en 3 clics.">
-<meta property="og:image" content="fond.webp">
+<meta property="og:description" content="Un jeu gratuit pour apprendre 13 ouvertures d'échecs en t'amusant, puis jouer contre un adversaire de 400 à 2000 Elo.">
+<meta property="og:image" content="https://gg-games-fr.github.io/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Knightmare : le cavalier déjanté et ses adversaires sur l'échiquier">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Knightmare – Arrête de perdre dans l'ouverture">
+<meta name="twitter:description" content="Un jeu gratuit pour apprendre 13 ouvertures d'échecs en t'amusant.">
+<meta name="twitter:image" content="https://gg-games-fr.github.io/og.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"VideoGame","name":"Knightmare","alternateName":"Knightmare – apprendre les ouvertures d'échecs","description":"Jeu gratuit pour apprendre les ouvertures d'échecs coup par coup, s'entraîner et jouer contre un adversaire de 400 à 2000 Elo.","url":"https://gg-games-fr.github.io/","image":"https://gg-games-fr.github.io/og.jpg","inLanguage":"fr","genre":["Échecs","Jeu éducatif"],"applicationCategory":"GameApplication","operatingSystem":"Android, iOS, Web","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@type":"Organization","name":"GG Games","url":"https://gg-games-fr.github.io/","logo":"https://gg-games-fr.github.io/logo.png"}}
+</script>
 <style>
 :root{--gold:#EBCB84;--ink:#F6F0FF;--mute:#BDB0DC;--p1:#1a0b3a;--p2:#2d1670}
 *{box-sizing:border-box;margin:0}
@@ -75,6 +96,13 @@ h2{text-align:center;font-size:clamp(26px,5vw,38px);color:var(--gold);margin-bot
 .feat li::before{content:"♞";position:absolute;left:0;top:-3px;color:var(--gold);font-size:21px}
 .feat b{color:#fff}
 
+.about{max-width:760px;margin:0 auto;text-align:center;font-family:system-ui,sans-serif;color:var(--mute);font-size:16.5px;margin-bottom:26px}
+.about b{color:#fff}
+.faq{max-width:760px;margin:0 auto;font-family:system-ui,sans-serif}
+.faq details{background:linear-gradient(180deg,rgba(45,22,112,.65),rgba(26,11,58,.8));border:1px solid rgba(190,140,255,.4);border-radius:16px;padding:14px 18px;margin-bottom:10px}
+.faq summary{cursor:pointer;font-weight:700;color:#fff;font-size:16px}
+.faq details[open] summary{color:var(--gold)}
+.faq p{color:var(--mute);margin-top:8px;font-size:15.5px}
 .final{text-align:center;padding:50px 22px;border-radius:30px;background:linear-gradient(135deg,rgba(45,22,112,.8),rgba(26,11,58,.85));border:1px solid rgba(235,203,132,.5);box-shadow:0 0 50px rgba(150,80,255,.3)}
 .final h2{margin-bottom:12px}
 .final p{font-family:system-ui,sans-serif;color:var(--mute);margin-bottom:24px}
@@ -170,10 +198,10 @@ h1{font-size:60px}
 </nav>
 
 <header class="hero">
- <div class="scene"><div class="float"><div class="coin"><img src="logo.png" alt="Logo GG Games"></div><div class="glint"></div></div></div>
+ <div class="scene"><div class="float"><div class="coin"><img src="logo.png" alt="Logo GG Games, créateur du jeu Knightmare"></div><div class="glint"></div></div></div>
  <h1>KNIGHTMARE</h1>
  <p class="tag">Arrête de perdre dans l'ouverture.</p>
- <p class="sub">Apprends les ouvertures des grands joueurs avec le cavalier le plus déjanté de l'échiquier. Coup par coup, en t'amusant, puis mets-les en pratique contre un adversaire à ta mesure.</p>
+ <p class="sub">Le jeu gratuit pour apprendre les ouvertures d'échecs des grands joueurs avec le cavalier le plus déjanté de l'échiquier. Coup par coup, en t'amusant, puis mets-les en pratique contre un adversaire à ta mesure.</p>
  <div class="cta">
     <a class="btn main" href="#telecharger"><svg viewBox="0 0 24 24"><path d="M12 3v11.2l4.1-4.1 1.4 1.4L12 17l-5.5-5.5 1.4-1.4 4.1 4.1V3zM5 19h14v2H5z"/></svg>Installer sur mon téléphone</a>
   <a class="btn sec" href="https://gg-games-fr.github.io/Knightmare/"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Jouer maintenant</a>
@@ -212,6 +240,23 @@ h1{font-size:60px}
   <li><b>Un coach qui fait rire</b> : Knightmare te guide dans un tutoriel animé.</li>
   <li><b>Une ambiance soignée</b> : musique douce et sons des pièces, réglables.</li>
  </ul>
+</section>
+
+<section id="a-propos">
+ <h2>Apprendre les ouvertures d'échecs gratuitement</h2>
+ <p class="about"><b>Knightmare</b> est un jeu d'échecs gratuit, créé par <b>GG Games</b>, pour apprendre les ouvertures sans se prendre la tête. Tu découvres chaque coup avec une explication simple, tu t'entraînes à les retrouver de mémoire, puis tu joues une vraie partie contre un adversaire de <b>400 à 2000 Elo</b>. Idéal pour les débutants comme pour les joueurs de club qui veulent arrêter de perdre dans l'ouverture.</p>
+</section>
+
+<section id="faq">
+ <h2>Questions fréquentes</h2>
+ <p class="lead">Tout ce qu'il faut savoir avant de jouer.</p>
+ <div class="faq">
+  <details><summary>Knightmare est-il gratuit ?</summary><p>Oui, Knightmare est gratuit et sans compte. Une fois installé sur ton téléphone, il fonctionne même hors connexion.</p></details>
+  <details><summary>Quelles ouvertures d'échecs puis-je apprendre ?</summary><p>13 ouvertures. Avec les Blancs : Italienne, Ruy Lopez, Londres, Gambit dame, Gambit du roi, Gambit Évans et Sicilienne ouverte. Avec les Noirs : Caro-Kann, Française, Sicilienne, Slave, Indienne du roi et Gambit Budapest.</p></details>
+  <details><summary>Comment installer Knightmare sur mon téléphone ?</summary><p>Ouvre le jeu dans Chrome, touche les 3 petits points en haut à droite, puis choisis « Installer l'application ». L'icône apparaît sur ton écran d'accueil, sans fichier à télécharger.</p></details>
+  <details><summary>À quel niveau est l'adversaire ?</summary><p>Tu choisis un adversaire de 400 à 2000 Elo, pour progresser à ton rythme. À la fin de la partie, tu sais si tu as bien respecté ton ouverture.</p></details>
+  <details><summary>Qui a créé Knightmare ?</summary><p>Knightmare est un jeu fait maison, créé par GG Games.</p></details>
+ </div>
 </section>
 
 <section>
