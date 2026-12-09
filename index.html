@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Knightmare – Apprendre les ouvertures d'échecs gratuitement | GG Games</title>
-<meta name="description" content="Knightmare, le jeu gratuit pour apprendre les ouvertures d'échecs coup par coup : 13 ouvertures (Italienne, Ruy Lopez, Sicilienne…), entraînement et parties de 400 à 2000 Elo. Créé par GG Games.">
+<meta name="description" content="Knightmare, le jeu gratuit pour apprendre les ouvertures d'échecs coup par coup : 13 ouvertures, entraînement, parties de 400 à 2000 Elo, analyse de partie, note sur 20 et courbe de progression. Créé par GG Games.">
 <meta name="theme-color" content="#0d0720">
 <meta name="author" content="GG Games">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -12,7 +12,7 @@
 <link rel="icon" type="image/png" href="logo.png">
 <link rel="apple-touch-icon" href="logo.png">
 <!-- GOOGLE SEARCH CONSOLE : colle ici la balise de validation fournie par Google, par exemple :
-<meta name="google-site-verification" content="tIJojHjgX2e-1Xa8JEzwHq_DOfnuO_uIVR1LiPtH2KY" /> -->
+<meta name="google-site-verification" content="XXXXXXXXXXXX"> -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="GG Games">
 <meta property="og:locale" content="fr_FR">
@@ -28,7 +28,7 @@
 <meta name="twitter:description" content="Un jeu gratuit pour apprendre 13 ouvertures d'échecs en t'amusant.">
 <meta name="twitter:image" content="https://gg-games-fr.github.io/og.jpg">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"VideoGame","name":"Knightmare","alternateName":"Knightmare – apprendre les ouvertures d'échecs","description":"Jeu gratuit pour apprendre les ouvertures d'échecs coup par coup, s'entraîner et jouer contre un adversaire de 400 à 2000 Elo.","url":"https://gg-games-fr.github.io/","image":"https://gg-games-fr.github.io/og.jpg","inLanguage":"fr","genre":["Échecs","Jeu éducatif"],"applicationCategory":"GameApplication","operatingSystem":"Android, iOS, Web","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@type":"Organization","name":"GG Games","url":"https://gg-games-fr.github.io/","logo":"https://gg-games-fr.github.io/logo.png"}}
+{"@context":"https://schema.org","@type":"VideoGame","name":"Knightmare","alternateName":"Knightmare – apprendre les ouvertures d'échecs","description":"Jeu gratuit pour apprendre les ouvertures d'échecs coup par coup, s'entraîner, jouer contre un adversaire de 400 à 2000 Elo, analyser ses parties et suivre sa progression.","featureList":["13 ouvertures expliquées coup par coup","Entraînement avec tableau de maîtrise","Parties contre un adversaire de 400 à 2000 Elo","Analyse de partie avec note sur 20","Courbe d'évolution de l'Elo estimé","Deux thèmes : Standard et Nightmare"],"url":"https://gg-games-fr.github.io/","image":"https://gg-games-fr.github.io/og.jpg","inLanguage":"fr","genre":["Échecs","Jeu éducatif"],"applicationCategory":"GameApplication","operatingSystem":"Android, iOS, Web","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@type":"Organization","name":"GG Games","url":"https://gg-games-fr.github.io/","logo":"https://gg-games-fr.github.io/logo.png"}}
 </script>
 <style>
 :root{--gold:#EBCB84;--ink:#F6F0FF;--mute:#BDB0DC;--p1:#1a0b3a;--p2:#2d1670}
@@ -96,6 +96,24 @@ h2{text-align:center;font-size:clamp(26px,5vw,38px);color:var(--gold);margin-bot
 .feat li::before{content:"♞";position:absolute;left:0;top:-3px;color:var(--gold);font-size:21px}
 .feat b{color:#fff}
 
+.row{display:grid;grid-template-columns:260px 1fr;gap:46px;align-items:center;max-width:860px;margin:0 auto 60px}
+.row.rev{grid-template-columns:1fr 260px}
+.row.rev .shot{order:2}
+@media(max-width:760px){.row,.row.rev{grid-template-columns:1fr;gap:24px;margin-bottom:46px}.row.rev .shot{order:0}.row .shot{justify-self:center}}
+.shot{width:260px;margin:0;padding:8px;border-radius:34px;background:#07040f;border:2px solid #4a3a7a;box-shadow:0 18px 44px rgba(0,0,0,.6),0 0 40px rgba(150,80,255,.35)}
+.shot img{width:100%;height:auto;display:block;border-radius:26px}
+.row h3{font-size:clamp(24px,4vw,31px);color:var(--gold);margin-bottom:10px;line-height:1.15}
+.row p{font-family:system-ui,sans-serif;color:var(--mute);font-size:16.5px;margin-bottom:14px}
+.ticks{list-style:none;padding:0;font-family:system-ui,sans-serif;font-size:15.5px;color:var(--ink)}
+.ticks li{position:relative;padding-left:28px;margin-bottom:9px}
+.ticks li::before{content:"♞";position:absolute;left:0;top:-2px;color:var(--gold);font-size:19px}
+.ticks b{color:#fff}
+.gal{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 4px 26px;margin:0 -4px;scrollbar-color:#6a3fd8 transparent}
+.gal figure{flex:0 0 224px;scroll-snap-align:center;margin:0;text-align:center}
+.gal .shot{width:224px}
+.gal figcaption{font-family:system-ui,sans-serif;font-size:14.5px;color:var(--mute);margin-top:14px}
+.gal figcaption b{display:block;color:var(--gold);font-family:Georgia,serif;font-size:17px;margin-bottom:2px}
+.hint{text-align:center;font-family:system-ui,sans-serif;font-size:13px;color:var(--mute);margin-top:-8px}
 .about{max-width:760px;margin:0 auto;text-align:center;font-family:system-ui,sans-serif;color:var(--mute);font-size:16.5px;margin-bottom:26px}
 .about b{color:#fff}
 .faq{max-width:760px;margin:0 auto;font-family:system-ui,sans-serif}
@@ -210,12 +228,59 @@ h1{font-size:60px}
 </header>
 
 <section id="modes">
- <h2>Trois façons de progresser</h2>
- <p class="lead">Du premier coup appris à la partie complète, tout est pensé pour que tu retiennes vraiment.</p>
+ <h2>Trois façons de jouer, un seul but : progresser</h2>
+ <p class="lead">Du premier coup appris à la partie complète, puis à l'analyse de tes erreurs : tout est pensé pour que tu retiennes vraiment.</p>
  <div class="grid">
   <div class="card rv"><i>♟</i><h3>Apprendre</h3><p>Chaque coup est expliqué en une phrase : pourquoi cette case, quelle menace, quel plan. Avance pas à pas, ou lance le mode <b>Auto</b> et regarde l'ouverture se jouer comme un film.</p></div>
   <div class="card rv"><i>♞</i><h3>S'entraîner</h3><p>À toi de jouer ! Retrouve les coups de mémoire, avec des indices si tu bloques. Ta maîtrise de chaque ouverture se calcule en pourcentage.</p></div>
-  <div class="card rv"><i>♛</i><h3>Jouer</h3><p>Une vraie partie contre un adversaire de <b>400 à 2000 Elo</b>. Tu sais à la fin si tu as respecté ton ouverture. Ta partie se sauvegarde toute seule.</p></div>
+  <div class="card rv"><i>♛</i><h3>Jouer</h3><p>Une vraie partie contre un adversaire de <b>400 à 2000 Elo</b>. Tu sais à la fin si tu as respecté ton ouverture, et tu peux faire <b>analyser ta partie</b>. Elle se sauvegarde toute seule.</p></div>
+ </div>
+</section>
+
+<section id="progression">
+ <h2>Mesure ta progression</h2>
+ <p class="lead">Knightmare ne te laisse pas jouer dans le noir : il te montre où tu en es, ce qui marche et ce qui reste à travailler.</p>
+
+ <div class="row rv">
+  <figure class="shot"><img src="capture-profil.webp" width="520" height="1125" loading="lazy" decoding="async" alt="Écran profil de Knightmare : Elo estimé, courbe d'évolution de l'Elo, victoires, nulles, défaites et historique des parties avec notes sur 20"></figure>
+  <div>
+   <h3>Ton profil et ta courbe d'Elo</h3>
+   <p>Chaque partie fait évoluer ton Elo estimé. Tu vois ta courbe grimper (ou te donner des idées de revanche) au fil des parties.</p>
+   <ul class="ticks">
+    <li><b>Courbe d'évolution</b> avec un point vert, doré ou rouge par victoire, nulle ou défaite</li>
+    <li><b>Historique des parties</b> : ouverture, niveau de l'adversaire, nombre de coups et gain d'Elo</li>
+    <li><b>Une note sur 20</b> pour chaque partie analysée</li>
+    <li><b>Ton personnage</b> : pion, cavalier, fou, tour, dame ou roi, avec ton prénom</li>
+   </ul>
+  </div>
+ </div>
+
+ <div class="row rev rv">
+  <figure class="shot"><img src="capture-analyse.webp" width="520" height="1125" loading="lazy" decoding="async" alt="Analyse d'une partie dans Knightmare : l'échiquier, un coup noté Excellent et le commentaire du cavalier Knightmare"></figure>
+  <div>
+   <h3>Une analyse de partie coup par coup</h3>
+   <p>À la fin d'une partie, Knightmare la rejoue avec toi et commente les moments qui comptent, comme un petit entraîneur de poche.</p>
+   <ul class="ticks">
+    <li><b>Chaque coup noté</b> : excellent, bon, imprécision, erreur ou gaffe</li>
+    <li><b>Des explications claires</b> : clouage, fourchette, attaque à la découverte…</li>
+    <li><b>« Ma variante »</b> : vois le coup que le moteur aurait joué à ta place</li>
+    <li><b>Voix du commentaire</b> en option, lecture automatique et vitesse réglable</li>
+   </ul>
+  </div>
+ </div>
+
+ <div class="row rv">
+  <figure class="shot"><img src="capture-bilan.webp" width="520" height="1125" loading="lazy" decoding="async" alt="Bilan de partie dans Knightmare : note de 20 sur 20, courbe d'évolution de la partie et précision par phase de jeu"></figure>
+  <div>
+   <h3>Un bilan avec une note sur 20</h3>
+   <p>Une fois l'analyse terminée, le bilan résume ta partie en quelques secondes et te dit quoi retravailler.</p>
+   <ul class="ticks">
+    <li><b>Note sur 20</b> et verdict, de « Partie moyenne » à « Partie magistrale »</li>
+    <li><b>Graphique de la partie</b> : tu vois qui était mieux à chaque moment, avec tes erreurs en points colorés</li>
+    <li><b>Précision par phase</b> : ouverture, milieu de partie et finale</li>
+    <li><b>Le tournant, ton plus beau coup, ton moment le plus coûteux</b> et un conseil personnalisé</li>
+   </ul>
+  </div>
  </div>
 </section>
 
@@ -229,22 +294,41 @@ h1{font-size:60px}
  </div>
 </section>
 
+<section id="apercu">
+ <h2>Le jeu en images</h2>
+ <p class="lead">Des captures de la vraie application.</p>
+ <div class="gal">
+  <figure><div class="shot"><img src="capture-apprendre.webp" width="520" height="1125" loading="lazy" decoding="async" alt="Mode Apprendre de Knightmare : l'ouverture Italienne expliquée coup par coup sur l'échiquier"></div><figcaption><b>Apprendre</b>Chaque coup expliqué en une phrase, en pas à pas ou en lecture auto.</figcaption></figure>
+  <figure><div class="shot"><img src="capture-maitrise.webp" width="520" height="1125" loading="lazy" decoding="async" alt="Tableau de maîtrise de Knightmare : pourcentage et niveau pour chacune des 13 ouvertures d'échecs"></div><figcaption><b>Tableau de maîtrise</b>Ta note par ouverture, triable, avec l'Elo de ta plus haute victoire.</figcaption></figure>
+  <figure><div class="shot"><img src="capture-niveaux.webp" width="520" height="1125" loading="lazy" decoding="async" alt="Choix du niveau de l'adversaire dans Knightmare, de 400 à 2000 Elo"></div><figcaption><b>Jouer</b>Sept niveaux d'adversaire, de 400 à 2000 Elo.</figcaption></figure>
+  <figure><div class="shot"><img src="capture-nightmare.webp" width="520" height="1125" loading="lazy" decoding="async" alt="Thème Nightmare de Knightmare : échiquier violet et pièces toujours lisibles"></div><figcaption><b>Thème Nightmare</b>Un échiquier violet, pour changer d'ambiance.</figcaption></figure>
+  <figure><div class="shot"><img src="capture-personnages.webp" width="520" height="1125" loading="lazy" decoding="async" alt="Choix du personnage dans Knightmare : pion, cavalier, fou, tour, dame ou roi"></div><figcaption><b>Ton personnage</b>Six pièces au caractère bien trempé.</figcaption></figure>
+ </div>
+ <p class="hint">← Fais glisser →</p>
+</section>
+
 <section>
  <h2>Ce qui donne envie d'y revenir</h2>
  <p class="lead">&nbsp;</p>
  <ul class="feat">
-  <li><b>Un tableau de maîtrise</b> : vois ce qui est acquis et ce qui reste à travailler.</li>
+  <li><b>Un tableau de maîtrise</b> : vois ce qui est acquis et ce qui reste à travailler, trié par note si tu veux.</li>
   <li><b>Ton Elo de victoire</b> : le plus haut niveau battu avec chaque ouverture.</li>
+  <li><b>Ton Elo estimé</b> : une courbe qui suit tes progrès, partie après partie.</li>
   <li><b>Ton bilan</b> : victoires, nulles et défaites.</li>
+  <li><b>L'analyse de partie</b> : chaque coup commenté, avec la variante que Knightmare aurait jouée.</li>
+  <li><b>Une note sur 20</b> et tes points faibles : ouverture, milieu de partie ou finale.</li>
+  <li><b>Ton historique</b> : toutes tes parties avec leur note et leur gain d'Elo.</li>
+  <li><b>Reprise automatique</b> : ta partie se sauvegarde toute seule, tu peux la reprendre plus tard.</li>
   <li><b>Deux thèmes</b> : Standard et Nightmare, aux pièces toujours bien lisibles.</li>
   <li><b>Un coach qui fait rire</b> : Knightmare te guide dans un tutoriel animé.</li>
-  <li><b>Une ambiance soignée</b> : musique douce et sons des pièces, réglables.</li>
+  <li><b>Ton personnage</b> : choisis ta pièce et ton prénom.</li>
+  <li><b>Une ambiance soignée</b> : musique douce, sons des pièces et voix, réglables.</li>
  </ul>
 </section>
 
 <section id="a-propos">
  <h2>Apprendre les ouvertures d'échecs gratuitement</h2>
- <p class="about"><b>Knightmare</b> est un jeu d'échecs gratuit, créé par <b>GG Games</b>, pour apprendre les ouvertures sans se prendre la tête. Tu découvres chaque coup avec une explication simple, tu t'entraînes à les retrouver de mémoire, puis tu joues une vraie partie contre un adversaire de <b>400 à 2000 Elo</b>. Idéal pour les débutants comme pour les joueurs de club qui veulent arrêter de perdre dans l'ouverture.</p>
+ <p class="about"><b>Knightmare</b> est un jeu d'échecs gratuit, créé par <b>GG Games</b>, pour apprendre les ouvertures sans se prendre la tête. Tu découvres chaque coup avec une explication simple, tu t'entraînes à les retrouver de mémoire, puis tu joues une vraie partie contre un adversaire de <b>400 à 2000 Elo</b>. Ensuite, Knightmare analyse ta partie, te donne une <b>note sur 20</b> et trace la <b>courbe de ton Elo</b>. Idéal pour les débutants comme pour les joueurs de club qui veulent arrêter de perdre dans l'ouverture.</p>
 </section>
 
 <section id="faq">
@@ -255,6 +339,8 @@ h1{font-size:60px}
   <details><summary>Quelles ouvertures d'échecs puis-je apprendre ?</summary><p>13 ouvertures. Avec les Blancs : Italienne, Ruy Lopez, Londres, Gambit dame, Gambit du roi, Gambit Évans et Sicilienne ouverte. Avec les Noirs : Caro-Kann, Française, Sicilienne, Slave, Indienne du roi et Gambit Budapest.</p></details>
   <details><summary>Comment installer Knightmare sur mon téléphone ?</summary><p>Ouvre le jeu dans Chrome, touche les 3 petits points en haut à droite, puis choisis « Installer l'application ». L'icône apparaît sur ton écran d'accueil, sans fichier à télécharger.</p></details>
   <details><summary>À quel niveau est l'adversaire ?</summary><p>Tu choisis un adversaire de 400 à 2000 Elo, pour progresser à ton rythme. À la fin de la partie, tu sais si tu as bien respecté ton ouverture.</p></details>
+  <details><summary>Comment fonctionne l'Elo estimé ?</summary><p>Ton Elo est estimé d'après tes résultats contre les niveaux de l'ordinateur. C'est une estimation indicative, pas un classement officiel. Elle devient plus fiable après quelques parties, et tu suis son évolution sur une courbe.</p></details>
+  <details><summary>Puis-je faire analyser mes parties ?</summary><p>Oui. À la fin d'une partie, Knightmare la rejoue, commente chaque coup (excellent, imprécision, erreur, gaffe), propose sa variante et te donne un bilan avec une note sur 20.</p></details>
   <details><summary>Qui a créé Knightmare ?</summary><p>Knightmare est un jeu fait maison, créé par GG Games.</p></details>
  </div>
 </section>
